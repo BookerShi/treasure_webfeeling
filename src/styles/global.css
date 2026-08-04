@@ -1,0 +1,206 @@
+/* ============ NetInsight 全局样式 —— 深色 SOC 风格 ============ */
+@import '@fontsource/rajdhani/500.css';
+@import '@fontsource/rajdhani/600.css';
+@import '@fontsource/rajdhani/700.css';
+
+:root {
+  --ni-bg: #081120;
+  --ni-bg-2: #0d1b2a;
+  --ni-panel: rgba(14, 28, 48, 0.72);
+  --ni-panel-border: rgba(0, 180, 216, 0.16);
+  --ni-primary: #00b4d8;
+  --ni-green: #06d6a0;
+  --ni-orange: #ff9f1c;
+  --ni-red: #ef476f;
+  --ni-purple: #9d6bfa;
+  --ni-text: #e0e1dd;
+  --ni-text-sub: #8d99ae;
+  --ni-font-num: 'Rajdhani', 'DIN Alternate', 'Microsoft YaHei', system-ui, sans-serif;
+  --ni-font: 'Microsoft YaHei', 'PingFang SC', 'Segoe UI', system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  font-family: var(--ni-font);
+  color: var(--ni-text);
+  font-size: 13px;
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  background:
+    radial-gradient(1200px 600px at 85% -10%, rgba(0, 180, 216, 0.10), transparent 60%),
+    radial-gradient(900px 500px at -10% 110%, rgba(157, 107, 250, 0.07), transparent 60%),
+    radial-gradient(700px 400px at 50% 50%, rgba(6, 214, 160, 0.03), transparent 70%),
+    linear-gradient(180deg, #0a1526 0%, #081120 100%);
+  background-attachment: fixed;
+}
+
+/* 细网格纹理背景 */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(0, 180, 216, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 180, 216, 0.025) 1px, transparent 1px);
+  background-size: 42px 42px;
+  z-index: 0;
+}
+
+#app { position: relative; z-index: 1; }
+
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-thumb { background: rgba(0, 180, 216, 0.22); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(0, 180, 216, 0.4); }
+::-webkit-scrollbar-track { background: transparent; }
+
+/* ============ 玻璃拟态面板 ============ */
+.ni-panel {
+  position: relative;
+  background: linear-gradient(158deg, rgba(18, 36, 60, 0.78), rgba(10, 21, 38, 0.86));
+  border: 1px solid var(--ni-panel-border);
+  border-radius: 10px;
+  backdrop-filter: blur(8px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.04),
+    inset 0 0 40px rgba(0, 180, 216, 0.03),
+    0 6px 24px rgba(0, 0, 0, 0.35);
+  transition: border-color 0.25s, box-shadow 0.25s, transform 0.25s;
+}
+.ni-panel:hover {
+  border-color: rgba(0, 180, 216, 0.34);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.05),
+    inset 0 0 40px rgba(0, 180, 216, 0.05),
+    0 8px 30px rgba(0, 0, 0, 0.45),
+    0 0 22px rgba(0, 180, 216, 0.07);
+}
+
+/* 四角科技风装饰 */
+.ni-corner {
+  position: absolute;
+  width: 11px; height: 11px;
+  pointer-events: none;
+  opacity: 0.85;
+  transition: all 0.25s;
+}
+.ni-corner.tl { top: -1px; left: -1px; border-top: 2px solid var(--ni-primary); border-left: 2px solid var(--ni-primary); border-top-left-radius: 10px; }
+.ni-corner.tr { top: -1px; right: -1px; border-top: 2px solid var(--ni-primary); border-right: 2px solid var(--ni-primary); border-top-right-radius: 10px; }
+.ni-corner.bl { bottom: -1px; left: -1px; border-bottom: 2px solid var(--ni-primary); border-left: 2px solid var(--ni-primary); border-bottom-left-radius: 10px; }
+.ni-corner.br { bottom: -1px; right: -1px; border-bottom: 2px solid var(--ni-primary); border-right: 2px solid var(--ni-primary); border-bottom-right-radius: 10px; }
+.ni-panel:hover .ni-corner { width: 16px; height: 16px; filter: drop-shadow(0 0 4px rgba(0,180,216,.7)); }
+
+/* 面板标题 */
+.ni-panel-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 16px 10px;
+}
+.ni-panel-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  color: var(--ni-text);
+}
+.ni-panel-title::before {
+  content: '';
+  width: 4px; height: 14px;
+  background: linear-gradient(180deg, var(--ni-primary), rgba(0,180,216,.2));
+  border-radius: 2px;
+  box-shadow: 0 0 8px rgba(0, 180, 216, 0.6);
+}
+.ni-panel-title .sub {
+  font-size: 11px;
+  color: var(--ni-text-sub);
+  font-weight: 400;
+  letter-spacing: 0;
+}
+.ni-panel-body { padding: 4px 12px 12px; }
+
+/* ============ 统计卡片 ============ */
+.stat-value {
+  font-family: var(--ni-font-num);
+  font-weight: 700;
+  font-size: 30px;
+  line-height: 1.1;
+  letter-spacing: 0.5px;
+  background: linear-gradient(180deg, #fff 20%, #9fd8ea 90%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* ============ Element Plus 暗色微调 ============ */
+.el-table {
+  --el-table-bg-color: transparent;
+  --el-table-tr-bg-color: transparent;
+  --el-table-header-bg-color: rgba(0, 180, 216, 0.06);
+  --el-table-header-text-color: #8d99ae;
+  --el-table-text-color: #e0e1dd;
+  --el-table-border-color: rgba(141, 153, 174, 0.12);
+  --el-table-row-hover-bg-color: rgba(0, 180, 216, 0.07);
+  --el-fill-color-blank: transparent;
+}
+.el-table th.el-table__cell { font-weight: 600; letter-spacing: 0.5px; }
+
+.el-dialog {
+  --el-dialog-bg-color: #0d1b2e;
+  border: 1px solid rgba(0, 180, 216, 0.25);
+  border-radius: 10px;
+  box-shadow: 0 12px 50px rgba(0, 0, 0, 0.6), 0 0 30px rgba(0, 180, 216, 0.08);
+}
+.el-drawer { --el-drawer-bg-color: #0d1b2e; }
+
+.el-pagination {
+  --el-pagination-bg-color: transparent;
+  --el-pagination-button-disabled-bg-color: transparent;
+  --el-pagination-hover-color: var(--ni-primary);
+}
+
+.el-tag { border-radius: 4px; }
+
+.el-overlay { backdrop-filter: blur(2px); }
+
+/* ============ 通用动效 ============ */
+@keyframes fadeSlideUp {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.fade-slide-up { animation: fadeSlideUp 0.45s cubic-bezier(0.22, 0.9, 0.3, 1) both; }
+
+@keyframes breathe {
+  0%, 100% { opacity: 1; box-shadow: 0 0 6px currentColor; }
+  50% { opacity: 0.45; box-shadow: 0 0 2px currentColor; }
+}
+.ni-dot {
+  display: inline-block;
+  width: 8px; height: 8px;
+  border-radius: 50%;
+  animation: breathe 2.2s ease-in-out infinite;
+}
+
+@keyframes scanline {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(220%); }
+}
+
+/* 数字字体 */
+.num { font-family: var(--ni-font-num); font-variant-numeric: tabular-nums; }
+
+/* 页面容器 */
+.page-wrap { padding: 16px 20px 28px; min-width: 1000px; }
+
+.chart-empty {
+  display: flex; align-items: center; justify-content: center;
+  height: 100%; color: var(--ni-text-sub); font-size: 12px; letter-spacing: 1px;
+}

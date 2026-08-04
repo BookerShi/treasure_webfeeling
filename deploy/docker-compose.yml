@@ -1,0 +1,32 @@
+# NetInsight 离线部署编排（内网 / CentOS 7.9）
+# 当前阶段：web（前端静态托管 + API 反代）。backend 服务在后端编码完成后取消注释。
+
+services:
+  web:
+    image: netinsight-web:0.1.0
+    container_name: netinsight-web
+    restart: unless-stopped
+    ports:
+      - "80:80"
+    networks:
+      - netinsight
+    # depends_on:
+    #   - backend
+
+  # backend:
+  #   image: netinsight-backend:0.1.0
+  #   container_name: netinsight-backend
+  #   restart: unless-stopped
+  #   environment:
+  #     PGHOST: ${PGHOST:-192.168.1.10}
+  #     PGPORT: ${PGPORT:-5432}
+  #     PGDATABASE: ${PGDATABASE:-netinsight}
+  #     PGUSER: ${PGUSER:-netinsight_ro}
+  #     PGPASSWORD: ${PGPASSWORD}
+  #     IP_WHITELIST: ${IP_WHITELIST:-0.0.0.0/0}
+  #   networks:
+  #     - netinsight
+
+networks:
+  netinsight:
+    driver: bridge

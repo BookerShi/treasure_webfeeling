@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="zh-CN" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NetInsight · 网络态势分析</title>
+    <style>
+      html, body { margin: 0; padding: 0; background: #081120; }
+      #app { min-height: 100vh; }
+      /* 首屏加载动画 */
+      #boot-splash {
+        position: fixed; inset: 0; display: flex; flex-direction: column;
+        align-items: center; justify-content: center; background: #081120;
+        color: #00b4d8; font-family: system-ui, sans-serif; z-index: 9999;
+        transition: opacity .4s;
+      }
+      #boot-splash .ring {
+        width: 46px; height: 46px; border-radius: 50%;
+        border: 3px solid rgba(0,180,216,.15); border-top-color: #00b4d8;
+        animation: spin 1s linear infinite; margin-bottom: 14px;
+      }
+      @keyframes spin { to { transform: rotate(360deg); } }
+    </style>
+  </head>
+  <body>
+    <div id="app">
+      <div id="boot-splash"><div class="ring"></div><div>NetInsight 加载中…</div></div>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
